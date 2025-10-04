@@ -40,36 +40,3 @@ class FenwickTree
         }
 };
 FenwickTree * ft;
-
-
-struct FenwickTree
-{
-	int len;
-	vector<ll> tree;
-
-	FenwickTree(int sz)
-	{
-		len = sz;
-		tree.resize(len, 0);
-	}
-
-	inline int lowBit(int i){return i & -i;}
-
-	void update(int idx, ll upd)
-	{
-		for(int i = idx; i < len; i+= lowBit(i))
-			tree[i] = (upd + tree[i]);
-	}
-	ll retrive(int idx)
-	{
-		ll sum = 0;
-		for(int i = idx; i > 0; i-= lowBit(i))
-			sum = (sum + tree[i]);
-		return sum;
-	}
-
-	ll retrive(int a, int b)
-	{
-        return retrive(b) - retrive(a - 1);
-	}
-};
